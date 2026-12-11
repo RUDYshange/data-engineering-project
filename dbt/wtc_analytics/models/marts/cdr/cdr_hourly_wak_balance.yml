@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: cdr_hourly_wak_balance
+    description: "{{ doc('cdr_hourly_wak_balance') }}"
+    columns:
+      - name: balance_id
+        description: Stable key derived from the subscriber and timestamp hour.
+        tests:
+          - not_null
+          - unique
+      - name: hour
+        tests:
+          - not_null
+      - name: msisdn
+        tests:
+          - not_null
+      - name: event_count
+        tests:
+          - not_null
+      - name: hourly_cost_zar
+        tests:
+          - not_null
+      - name: avg_mrvzar_mid_price
+        tests:
+          - not_null
+      - name: avg_wakmrv_mid_price
+        tests:
+          - not_null
+      - name: hourly_cost_wak
+        tests:
+          - not_null
+      - name: cumulative_wak_balance
+        tests:
+          - not_null
+      - name: data_usage_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_cdr_data_usage')
+                field: data_usage_id
+      - name: voice_call_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_cdr_voice_calls')
+                field: voice_call_id
+      - name: mrvzar_tick_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_forex_ticks')
+                field: tick_id
+      - name: wakmrv_tick_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_forex_ticks')
+                field: tick_id

@@ -1,0 +1,78 @@
+name: wtc_analytics
+version: "1.0.0"
+config-version: 2
+
+profile: wtc_analytics
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  wtc_analytics:
+    +materialized: view
+
+seeds:
+  wtc_analytics:
+    +quote_columns: false
+    data_usage_raw:
+      +column_types:
+        id: bigint
+        msisdn: text
+        tower_id: integer
+        up_bytes: bigint
+        down_bytes: bigint
+        data_type: text
+        ip_address: inet
+        website_url: text
+        event_datetime: timestamp
+    voice_calls_raw:
+      +column_types:
+        id: bigint
+        msisdn: text
+        tower_id: integer
+        call_type: text
+        dest_nr: text
+        call_duration_sec: integer
+        start_time: timestamp
+    forex_ticks_raw:
+      +column_types:
+        id: bigint
+        timestamp: timestamp
+        pair_name: varchar(10)
+        bid_price: numeric(10,4)
+        ask_price: numeric(10,4)
+        spread: numeric(10,4)
+    accounts_raw:
+      +column_types:
+        raw_id: bigint
+        account_id: integer
+        owner_name: varchar(100)
+        email: varchar(100)
+        phone_number: varchar(100)
+        modified_ts: timestamp
+    addresses_raw:
+      +column_types:
+        raw_id: bigint
+        account_id: integer
+        street_address: varchar(100)
+        city: varchar(100)
+        state: varchar(100)
+        postal_code: varchar(100)
+        country: varchar(100)
+        modified_ts: timestamp
+    devices_raw:
+      +column_types:
+        raw_id: bigint
+        device_id: integer
+        account_id: integer
+        device_name: varchar(100)
+        device_type: varchar(100)
+        device_os: varchar(100)
+        modified_ts: timestamp

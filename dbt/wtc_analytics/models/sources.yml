@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: cdr
+    description: Raw CDR events persisted from the CDR ingestion pipeline.
+    schema: "{{ target.schema if target.name == 'sample' else 'cdr_data' }}"
+    tables:
+      - name: data_usage_raw
+      - name: voice_calls_raw
+
+  - name: crm
+    description: Raw CRM change records persisted from the CRM source.
+    schema: "{{ target.schema if target.name == 'sample' else 'crm_data' }}"
+    tables:
+      - name: accounts_raw
+      - name: addresses_raw
+      - name: devices_raw
+
+  - name: forex
+    description: Raw forex tick events.
+    schema: "{{ target.schema if target.name == 'sample' else 'forex_data' }}"
+    tables:
+      - name: forex_ticks_raw

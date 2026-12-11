@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: cdr_tower_sessions
+    description: "{{ doc('cdr_tower_sessions') }}"
+    columns:
+      - name: session_id
+        tests:
+          - not_null
+          - unique
+      - name: msisdn
+        tests:
+          - not_null
+      - name: tower_id
+        tests:
+          - not_null
+      - name: session_start
+        tests:
+          - not_null
+      - name: session_end
+        tests:
+          - not_null
+      - name: event_count
+        tests:
+          - not_null
+      - name: first_record_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_cdr_data_usage')
+                field: data_usage_id
+      - name: last_record_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_cdr_data_usage')
+                field: data_usage_id

@@ -1,0 +1,3 @@
+raw_id,account_id,owner_name,email,phone_number,modified_ts
+1,10001,Amina Dlamini,amina@example.com,0900832094334,2024-01-01 00:00:01.000000
+2,10002,Thabo Mokoena,thabo@example.com,1819145006871,2024-01-01 00:00:02.000000

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: crm_customer_balances
+    description: "{{ doc('crm_customer_balances') }}"
+    columns:
+      - name: customer_balance_id
+        description: Stable key derived from the account and timestamp hour.
+        tests:
+          - not_null
+          - unique
+      - name: hour
+        tests:
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_accounts')
+                field: account_id
+      - name: msisdn
+        tests:
+          - not_null
+      - name: device_count
+        tests:
+          - not_null
+      - name: primary_device_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_crm_devices')
+                field: device_id
+      - name: hourly_cost_wak
+        tests:
+          - not_null
+      - name: cumulative_wak_balance
+        tests:
+          - not_null

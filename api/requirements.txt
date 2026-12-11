@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+python-json-logger>=3.2,<4.0
+cassandra-driver>=3.29,<4.0
+pyasyncore>=1.0.4; python_version >= "3.12"

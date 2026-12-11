@@ -1,0 +1,9 @@
+id,msisdn,tower_id,up_bytes,down_bytes,data_type,ip_address,website_url,event_datetime
+1,0900832094334,1629,145907,648496,audio,141.194.189.23,http://www.example.com/,2024-01-04 14:35:46.333473
+2,1819145006871,526,32768,98304,video,192.0.2.10,https://example.org/watch,2024-01-04 14:40:00.000000
+3,0900832094334,1629,100,200,audio,192.0.2.11,http://www.example.net/,2024-01-04 14:40:00.000000
+4,0900832094334,1629,0,0,session-test,192.0.2.12,https://example.net/session-4,2024-01-04 14:40:00.000000
+5,0900832094334,526,0,0,session-test,192.0.2.13,https://example.net/session-5,2024-01-04 14:41:00.000000
+6,0900832094334,1629,0,0,session-test,192.0.2.14,https://example.net/session-6,2024-01-04 14:43:00.000000
+7,0900832094334,1629,0,0,session-test,192.0.2.15,https://example.net/session-7,2024-01-04 14:44:00.000000
+8,0900832094334,1629,0,0,session-test,192.0.2.16,https://example.net/session-8,2024-01-04 14:45:00.000000

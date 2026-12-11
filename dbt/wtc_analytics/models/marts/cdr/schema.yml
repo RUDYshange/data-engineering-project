@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: cdr_summary_rollups
+    description: "{{ doc('cdr_summary_rollups') }}"
+    columns:
+      - name: rollup_id
+        description: Stable key derived from the rollup grain.
+        tests:
+          - not_null
+          - unique
+      - name: window_minutes
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [15, 30, 60]
+      - name: window_start
+        tests:
+          - not_null
+      - name: msisdn
+        tests:
+          - not_null
+      - name: usage_category
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [call, data]
+      - name: usage_type
+        tests:
+          - not_null
+      - name: event_count
+        tests:
+          - not_null
+      - name: call_duration_seconds
+        tests:
+          - not_null
+      - name: up_bytes
+        tests:
+          - not_null
+      - name: down_bytes
+        tests:
+          - not_null
+      - name: total_bytes
+        tests:
+          - not_null

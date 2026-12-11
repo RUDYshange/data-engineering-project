@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Persistent Docker data
+volumes/data/
+
+# Logs
+*.log
+dbt/*/target/
+dbt/*/logs/
+dbt/*/dbt_packages/
+
+# Generated SFTP configuration containing credentials
+volumes/config/sftp/config.json*:Zone.Identifier

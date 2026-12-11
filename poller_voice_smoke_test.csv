@@ -1,0 +1,2 @@
+msisdn,tower_id,call_type,dest_nr,call_duration_sec,start_time
+27821234567,T001,outgoing,27829876543,120,2024-01-01T11:45:30.654321

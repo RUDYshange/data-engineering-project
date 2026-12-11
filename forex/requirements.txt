@@ -1,0 +1,4 @@
+faker
+kafka-python
+python-json-logger>=3.2,<4.0
+

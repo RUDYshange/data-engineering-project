@@ -1,0 +1,135 @@
+version: 2
+
+models:
+  - name: stg_cdr_data_usage
+    description: "{{ doc('staging_modeling_decisions') }}"
+    columns:
+      - name: data_usage_id
+        tests:
+          - not_null
+          - unique
+      - name: msisdn
+        tests:
+          - not_null
+      - name: tower_id
+        tests:
+          - not_null
+      - name: up_bytes
+        tests:
+          - not_null
+      - name: down_bytes
+        tests:
+          - not_null
+      - name: data_type
+        tests:
+          - not_null
+      - name: website_url
+        tests:
+          - not_null
+      - name: event_datetime
+        tests:
+          - not_null
+
+  - name: stg_cdr_voice_calls
+    description: "{{ doc('staging_modeling_decisions') }}"
+    columns:
+      - name: voice_call_id
+        tests:
+          - not_null
+          - unique
+      - name: msisdn
+        tests:
+          - not_null
+      - name: tower_id
+        tests:
+          - not_null
+      - name: call_type
+        tests:
+          - not_null
+      - name: dest_nr
+        tests:
+          - not_null
+      - name: call_duration_sec
+        tests:
+          - not_null
+      - name: start_time
+        tests:
+          - not_null
+
+  - name: stg_crm_accounts
+    description: "{{ doc('staging_modeling_decisions') }}"
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+      - name: modified_ts
+        tests:
+          - not_null
+
+  - name: stg_crm_addresses
+    description: "{{ doc('staging_modeling_decisions') }}"
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_crm_accounts')
+                field: account_id
+      - name: modified_ts
+        tests:
+          - not_null
+
+  - name: stg_crm_devices
+    description: "{{ doc('staging_modeling_decisions') }}"
+    columns:
+      - name: raw_id
+        tests:
+          - not_null
+          - unique
+      - name: device_id
+        tests:
+          - not_null
+      - name: device_name
+      - name: device_type
+      - name: device_os
+      - name: account_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_crm_accounts')
+                field: account_id
+      - name: modified_ts
+        tests:
+          - not_null
+
+  - name: stg_forex_ticks
+    description: "{{ doc('staging_modeling_decisions') }}"
+    columns:
+      - name: tick_id
+        tests:
+          - not_null
+          - unique
+      - name: tick_timestamp
+        tests:
+          - not_null
+      - name: pair_name
+        tests:
+          - not_null
+      - name: bid_price
+        tests:
+          - not_null
+      - name: ask_price
+        tests:
+          - not_null
+      - name: spread
+        tests:
+          - not_null

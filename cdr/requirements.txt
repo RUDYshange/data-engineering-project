@@ -1,0 +1,4 @@
+faker
+paramiko
+confluent-kafka
+python-json-logger>=3.2,<4.0

@@ -1,0 +1,4 @@
+kafka-python
+psycopg2-binary
+python-dotenv
+python-json-logger>=3.2,<4.0

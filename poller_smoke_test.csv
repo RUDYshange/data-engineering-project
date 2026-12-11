@@ -1,0 +1,2 @@
+msisdn,tower_id,up_bytes,down_bytes,data_type,ip_address,website_url,event_datetime
+27821234567,T001,500,1000,4G,192.168.1.1,example.com,2024-01-01T10:30:15.123456

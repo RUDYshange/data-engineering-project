@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: forex_technicals_ohlc
+    description: "{{ doc('forex_technicals_ohlc') }}"
+    columns:
+      - name: technical_id
+        tests:
+          - not_null
+          - unique
+      - name: interval_code
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [M1, M30, H1]
+      - name: bar_start
+        tests:
+          - not_null
+      - name: pair_name
+        tests:
+          - not_null
+      - name: bar_number
+        tests:
+          - not_null
+      - name: open_price
+        tests:
+          - not_null
+      - name: high_price
+        tests:
+          - not_null
+      - name: low_price
+        tests:
+          - not_null
+      - name: close_price
+        tests:
+          - not_null
+      - name: tick_count
+        tests:
+          - not_null
+      - name: true_range
+        tests:
+          - not_null
+      - name: ema_8
+        tests:
+          - not_null
+      - name: ema_21
+        tests:
+          - not_null
+      - name: first_tick_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_forex_ticks')
+                field: tick_id
+      - name: last_tick_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_forex_ticks')
+                field: tick_id
